@@ -78,8 +78,13 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .app-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:5px 3px;border:0;border-radius:14px;background:transparent;color:var(--text-muted);font:inherit;font-size:.72rem;font-weight:650;cursor:pointer}
 .app-bottom-nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
 .app-bottom-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#hubExtra[hidden],#nav[hidden],#q[hidden],#out[hidden]{display:none!important}
+#hubExtra[hidden],#toolBackBar[hidden],#appBottomNav[hidden],#nav[hidden],#q[hidden],#out[hidden]{display:none!important}
 @media(max-width:420px){.hub-welcome{gap:8px}.progress-outside{padding:8px 9px;font-size:.76rem}.hub-stat{padding:10px 8px}.hub-stat strong{font-size:.91rem}.hub-card{min-height:92px;padding:12px}.hub-card-icon{width:48px;height:48px}}
+
+/* Keep a single tool in focus; return to its originating section to choose another. */
+.tool-backbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.tool-backbar button{border:0;background:var(--accent-soft);color:var(--accent);padding:9px 12px;border-radius:12px;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer}
+.tool-backbar strong{min-width:0;text-align:right;font-size:.9rem}
 </style><meta name="theme-color" content="#0f1221"><link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./site.webmanifest"></head><body>
 <header class="topbar"><div class="brand"><img class="logo" src="./icons/english-mark.png" alt="" aria-hidden="true"><div><h1>English Study Hub</h1><div class="sub">Words · Grammar · Quizzes · SSC Vocab</div></div></div><button id="themeBtn" class="ibtn" aria-label="Toggle theme" title="Toggle theme">☀</button></header>
 <div class="install-actions" aria-label="Progress and app installation"><a href="./MyProgress.html">My Progress</a><button type="button" id="installAppBtn">Install app</button><span class="install-help">If no prompt appears, use your browser menu → Add to Home screen.</span></div>
@@ -95,8 +100,9 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
     <div class="hub-stat"><span>Vocabulary</span><strong>600 words</strong></div>
     <div class="hub-stat"><span>Grammar</span><strong>12 tenses</strong></div>
   </div>
-  <section class="hub-group"><div class="hub-group-heading"><span class="hub-kicker">PICK A SECTION</span><h3 id="hubGroupTitle">Your study sections</h3></div><div id="hubCards" class="hub-cards"></div><div id="hubExtra" class="hub-cards" hidden><a class="hub-card" href="./index.html"><span class="hub-card-icon" aria-hidden="true">🚀</span><span class="hub-card-copy"><strong>SSC Vocab Pro</strong><small>Open the separate 100-word, quiz, flashcard, and tenses program.</small></span><span class="hub-chevron" aria-hidden="true">›</span></a></div></section>
+  <section class="hub-group"><div class="hub-group-heading"><span class="hub-kicker">PICK A SECTION</span><h3 id="hubGroupTitle">Your study sections</h3></div><div id="hubCards" class="hub-cards"></div></section>
 </section>
+<div id="toolBackBar" class="tool-backbar" hidden><button id="toolBackButton" type="button">← Back to Today</button><strong id="toolCurrentTitle"></strong></div>
 <input id="q" placeholder="Search…" type="search"><div id="out"></div>
 </main>
 <script>
@@ -326,7 +332,7 @@ q.oninput=render;render();
 
 <script>
 (function(){
-  var hub=document.getElementById("hubPanel"), hubCards=document.getElementById("hubCards"), hubExtra=document.getElementById("hubExtra"), hubTitle=document.getElementById("hubHeading"), intro=document.getElementById("hubIntro"), groupTitle=document.getElementById("hubGroupTitle"), bottom=document.getElementById("appBottomNav"), oldNav=document.getElementById("nav"), search=document.getElementById("q"), output=document.getElementById("out");
+  var hub=document.getElementById("hubPanel"), hubCards=document.getElementById("hubCards"), hubTitle=document.getElementById("hubHeading"), intro=document.getElementById("hubIntro"), groupTitle=document.getElementById("hubGroupTitle"), toolBackBar=document.getElementById("toolBackBar"), toolBackButton=document.getElementById("toolBackButton"), toolCurrentTitle=document.getElementById("toolCurrentTitle"), bottom=document.getElementById("appBottomNav"), oldNav=document.getElementById("nav"), search=document.getElementById("q"), output=document.getElementById("out");
   var catalog={
     prep:{title:"On · At · In",icon:"📍",desc:"Master everyday English prepositions."},
     better:{title:"Better English",icon:"💬",desc:"Use natural phrases in daily conversation."},
@@ -349,10 +355,12 @@ q.oninput=render;render();
     discover:{title:"Discover",intro:"Explore focused English tools and exam-ready practice.",items:["ssc","syn","ant","verbs","ten","sf"]}
   };
   function setActive(view){bottom.querySelectorAll("[data-hub]").forEach(function(b){if(b.dataset.hub===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
-  function draw(view){var g=groups[view]||groups.today;hubExtra.hidden=!(view==="today"||view==="discover");hubTitle.textContent=view==="today"?"Today":view.charAt(0).toUpperCase()+view.slice(1);intro.textContent=g.intro;groupTitle.textContent=g.title;hubCards.innerHTML=g.items.map(function(k){var c=catalog[k];return'<button class="hub-card" type="button" data-open-tool="'+k+'"><span class="hub-card-icon" aria-hidden="true">'+c.icon+'</span><span class="hub-card-copy"><strong>'+c.title+'</strong><small>'+c.desc+'</small></span><span class="hub-chevron" aria-hidden="true">›</span></button>'}).join("")}
-  function showHub(view){draw(view);hub.hidden=false;oldNav.hidden=true;search.hidden=true;output.hidden=true;setActive(view);window.scrollTo({top:0,behavior:"smooth"})}
-  function openTool(key){hub.hidden=true;oldNav.hidden=false;search.hidden=false;output.hidden=false;search.value="";cur=key;render();var section=(key==="prep"||key==="better"||key==="words")?"learn":(key==="quiz"||key==="wq"||key==="aq"||key==="se")?"coach":"discover";setActive(section);window.scrollTo({top:0,behavior:"smooth"})}
+  function draw(view){var g=groups[view]||groups.today;hubTitle.textContent=view==="today"?"Today":view.charAt(0).toUpperCase()+view.slice(1);intro.textContent=g.intro;groupTitle.textContent=g.title;hubCards.innerHTML=g.items.map(function(k){var c=catalog[k];return'<button class="hub-card" type="button" data-open-tool="'+k+'"><span class="hub-card-icon" aria-hidden="true">'+c.icon+'</span><span class="hub-card-copy"><strong>'+c.title+'</strong><small>'+c.desc+'</small></span><span class="hub-chevron" aria-hidden="true">›</span></button>'}).join("")}
+  var lastHubView="today";
+  function showHub(view){lastHubView=view;draw(view);hub.hidden=false;toolBackBar.hidden=true;bottom.hidden=false;oldNav.hidden=true;search.hidden=true;output.hidden=true;setActive(view);window.scrollTo({top:0,behavior:"smooth"})}
+  function openTool(key){hub.hidden=true;toolBackBar.hidden=false;bottom.hidden=true;oldNav.hidden=true;search.hidden=false;output.hidden=false;search.value="";cur=key;toolCurrentTitle.textContent=catalog[key].title;var backName=lastHubView==="today"?"Today":lastHubView.charAt(0).toUpperCase()+lastHubView.slice(1);toolBackButton.textContent="← Back to "+backName;render();window.scrollTo({top:0,behavior:"smooth"})}
   bottom.addEventListener("click",function(e){var b=e.target.closest("button[data-hub]");if(!b)return;showHub(b.dataset.hub)});
+  toolBackButton.addEventListener("click",function(){showHub(lastHubView)});
   hubCards.addEventListener("click",function(e){var b=e.target.closest("button[data-open-tool]");if(b)openTool(b.dataset.openTool)});
   var initialView=new URLSearchParams(location.search).get("view");if(!groups[initialView])initialView="today";draw(initialView);showHub(initialView);
 })();
