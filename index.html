@@ -1473,6 +1473,13 @@ kbd {
 
 .row-actions > button { flex: 1; min-width: 120px; }
 .brand-logo{object-fit:contain;padding:1px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px}
+
+/* Shared app-style bottom navigation. Progress stays on its own page. */
+body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+.site-bottom-nav{position:fixed;z-index:70;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.site-bottom-nav a,.site-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:5px 3px;border:0;border-radius:14px;background:transparent;color:var(--text-muted);font:inherit;font-size:.72rem;font-weight:650;text-decoration:none;cursor:pointer}
+.site-bottom-nav a:hover,.site-bottom-nav button:hover{background:var(--accent-soft);color:var(--accent)}
+.site-bottom-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <meta name="theme-color" content="#0f1221"><link rel="manifest" href="./site.webmanifest">
 </head>
@@ -3218,5 +3225,5 @@ renderLearn();
 <script>
 (function(){var promptEvent=null,button=document.getElementById("installStudyAppBtn");if(button){window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptEvent=e;});button.addEventListener("click",async function(){if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;}else{alert("To install: open your browser menu and choose Install app or Add to Home screen. On iPhone/iPad, use Share → Add to Home Screen.");}});window.addEventListener("appinstalled",function(){button.textContent="Installed";button.disabled=true;});}if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").catch(function(){});});})();
 </script>
-</body>
+<nav class="site-bottom-nav" aria-label="Main app navigation"><a href="./EnglishStudySheets.html" aria-label="Today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9M9 19v-5h6v5"/></svg><span>Today</span></a><button type="button" onclick="switchTab('learn')" aria-label="Learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.2 6.2-.7 9 1.4v13c-2.8-2.1-5.8-2.6-9-1.4z"/><path d="M21 5.5c-3.2-1.2-6.2-.7-9 1.4v13c2.8-2.1 5.8-2.6 9-1.4z"/></svg><span>Learn</span></button><button type="button" onclick="switchTab('quiz')" aria-label="Coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 10h8M8 13.5h5"/></svg><span>Coach</span></button><a href="./EnglishStudySheets.html?view=discover" aria-label="Discover"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2z"/></svg><span>Discover</span></a></nav></body>
 </html>
