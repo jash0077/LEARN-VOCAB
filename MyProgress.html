@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11132a">
+<meta name="theme-color" content="#171331">
 <title>My Progress · English Study Hub</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -22,6 +22,25 @@
 .bottom-nav{position:fixed;z-index:80;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(7px + env(safe-area-inset-bottom,0));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:13px;color:var(--mu);text-decoration:none;font-size:.68rem;font-weight:700}.bottom-nav a.active{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}.bottom-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 textarea{width:100%;min-height:82px;resize:vertical;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card2);color:var(--tx);font: .72rem ui-monospace,monospace}
 @media(max-width:360px){.hero{padding:16px}.hero-stat{padding:9px 7px}.hero-stat b{font-size:1rem}.bottom-nav a{font-size:.62rem}.daily{grid-template-columns:76px 1fr;gap:11px}.ring{width:76px;height:76px}.ring b{width:58px;height:58px}}
+</style>
+<style id="purple-glass-refresh">
+:root,:root[data-theme="dark"]{--bg:#0b0917;--bg2:#191435;--card:rgba(47,38,79,.66);--card2:rgba(67,55,108,.56);--bd:rgba(205,188,255,.16);--tx:#faf8ff;--mu:#b4accd;--ac:#c5aaff;--a2:#8055f6;--ok:#40d6b1;--gold:#ffd27b;--no:#ff819f;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6f3ff;--bg2:#ece5fc;--card:rgba(255,255,255,.9);--card2:#f1edfb;--bd:rgba(77,57,134,.14);--tx:#1d1831;--mu:#706985;--ac:#6844c5;--a2:#7049d5;--ok:#0b927c;--gold:#a56c00;--no:#c03f65;color-scheme:light}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 14% -8%,rgba(135,91,255,.29),transparent 43%),radial-gradient(ellipse at 100% 18%,rgba(50,103,222,.16),transparent 38%),linear-gradient(180deg,var(--bg2),var(--bg) 72%);background-attachment:fixed}
+.brand img{border-color:var(--bd);box-shadow:0 0 24px rgba(139,101,255,.24)}
+.hero{border-color:var(--bd);background:linear-gradient(135deg,color-mix(in srgb,var(--a2) 43%,var(--card)),color-mix(in srgb,var(--card) 88%,var(--bg)) 80%);box-shadow:0 18px 48px rgba(5,3,17,.23),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+.card{border-color:var(--bd);background:linear-gradient(145deg,color-mix(in srgb,var(--card2) 45%,var(--card)),var(--card));box-shadow:0 12px 30px rgba(4,3,15,.18),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bottom-nav{border-top-color:rgba(200,179,255,.15);background:linear-gradient(180deg,rgba(28,22,56,.84),rgba(12,10,27,.97));box-shadow:0 -12px 34px rgba(4,3,17,.24)}
+.bottom-nav a{position:relative;border-radius:16px;transition:color .16s ease,background .16s ease}
+.bottom-nav a.active{color:var(--tx);background:linear-gradient(180deg,rgba(133,96,255,.2),rgba(99,72,182,.08));box-shadow:inset 0 0 22px rgba(140,102,255,.08)}
+.bottom-nav a.active:before{content:"";position:absolute;left:22%;right:22%;top:-8px;height:3px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#48d8ff,#a77bff,#ee8bff);box-shadow:0 0 15px rgba(147,112,255,.75)}
+.bottom-nav a.active svg{color:#d6c0ff;filter:drop-shadow(0 0 7px rgba(162,126,255,.68))}
+:root[data-theme="light"] .bottom-nav{background:linear-gradient(180deg,rgba(252,250,255,.96),rgba(239,233,250,.98));box-shadow:0 -12px 30px rgba(55,37,95,.12);border-top-color:rgba(93,69,151,.15)}
+:root[data-theme="light"] .bottom-nav a{color:#6c6680}
+:root[data-theme="light"] .bottom-nav a.active{color:#261a42}
+:root[data-theme="light"] .bottom-nav a.active svg{color:#724ed1;filter:drop-shadow(0 0 7px rgba(117,78,210,.38))}
+.ib{border-color:var(--bd);box-shadow:0 6px 20px rgba(5,3,17,.18)}
+@media(prefers-reduced-motion:reduce){.bottom-nav a{transition:none}}
 </style>
 </head>
 <body>
