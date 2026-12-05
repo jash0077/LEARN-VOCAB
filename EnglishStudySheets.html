@@ -104,7 +104,51 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
 /* TIME Top 100 quiz mode */
 .tw-mode-row{display:flex;gap:8px;margin:0 0 12px}.tw-mode{min-height:42px;padding:9px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}.tw-mode[aria-pressed="true"]{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}.tw-quiz-panel{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:clamp(16px,4vw,24px);box-shadow:var(--shadow)}.tw-quiz-kicker{color:var(--text-muted);font-size:.88rem;margin:0 0 8px}.tw-quiz-panel h2{margin:0 0 16px;font-size:clamp(1.15rem,4vw,1.55rem);line-height:1.35}.tw-options{display:grid;gap:9px}.tw-option{width:100%;min-height:48px;text-align:left;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer}.tw-option:hover:not(:disabled){border-color:var(--accent)}.tw-option:disabled{cursor:default;opacity:1}.tw-option.is-correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surface-2))}.tw-option.is-wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--surface-2))}.tw-feedback{margin:14px 0 6px;font-weight:700}.tw-feedback.correct{color:var(--ok)}.tw-feedback.incorrect{color:var(--no)}.tw-quiz-next{margin-top:10px;min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:var(--accent-solid);color:#fff;font:inherit;font-weight:750;cursor:pointer}.tw-result-score{font-size:2rem;font-weight:850;color:var(--accent);margin:4px 0 10px}.tw-result-copy{color:var(--text-muted)}
-</style><meta name="theme-color" content="#0f1221"><link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./site.webmanifest"></head><body>
+</style><meta name="theme-color" content="#171331"><link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="manifest" href="./site.webmanifest"><style id="purple-glass-refresh">
+:root,:root[data-theme="dark"]{--bg:#0b0917;--bg-grad:radial-gradient(ellipse at 14% -8%,rgba(135,91,255,.34),transparent 43%),radial-gradient(ellipse at 100% 18%,rgba(50,103,222,.18),transparent 38%),radial-gradient(ellipse at 48% 65%,rgba(105,49,171,.09),transparent 52%),linear-gradient(180deg,#171331 0%,#100d22 54%,#090815 100%);--surface:#19162b;--surface-2:#24203b;--surface-hover:#302949;--border:rgba(206,190,255,.14);--text:#faf8ff;--text-muted:#b4accd;--accent:#c5aaff;--accent-solid:#8055f6;--accent-ink:#0b0917;--accent-soft:rgba(156,119,255,.19);--shadow:0 15px 36px rgba(3,2,15,.34);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6f3ff;--bg-grad:radial-gradient(ellipse at 12% -8%,rgba(143,100,255,.18),transparent 43%),radial-gradient(ellipse at 100% 20%,rgba(64,125,220,.10),transparent 40%),linear-gradient(180deg,#fbf9ff 0%,#f2effa 100%);--surface:#fff;--surface-2:#f1edfb;--surface-hover:#e9e2f8;--border:rgba(77,57,134,.13);--text:#1d1831;--text-muted:#706985;--accent:#6844c5;--accent-solid:#7049d5;--accent-ink:#fff;--accent-soft:rgba(117,76,208,.12);--shadow:0 12px 28px rgba(50,34,92,.09);color-scheme:light}
+body{background-color:var(--bg);background-image:var(--bg-grad);background-attachment:fixed}
+.brand img{border-radius:16px;box-shadow:0 0 24px rgba(139,101,255,.25)}
+.install-actions{padding-top:7px;padding-bottom:7px}
+.install-actions a,.install-actions button{border-color:color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:999px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent-solid) 17%,var(--surface)),var(--surface));box-shadow:0 5px 18px rgba(8,5,27,.18);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.install-actions a:hover,.install-actions button:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 8px 24px rgba(87,54,181,.2)}
+.hub-panel{padding-top:7px}
+.hub-kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.19em;text-shadow:0 0 16px rgba(158,122,255,.22)}
+#hubHeading{font-size:clamp(2rem,8vw,2.65rem);line-height:1.05;letter-spacing:-.045em;text-shadow:0 2px 24px rgba(133,91,255,.13)}
+#hubIntro{max-width:35rem;color:var(--text-muted);font-size:.96rem}
+.hub-stats{gap:9px;margin:18px 0 27px}
+.hub-stat{padding:12px 11px;border-color:var(--border);border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent-solid) 18%,var(--surface)),color-mix(in srgb,var(--surface) 87%,var(--bg)));box-shadow:inset 0 1px rgba(255,255,255,.055),var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hub-stat span{color:var(--text-muted);font-size:.69rem;letter-spacing:.015em}
+.hub-stat b{display:block;margin-top:2px;color:var(--text);font-size:1rem;line-height:1.2}
+.hub-group-heading{margin:0 0 13px 2px}
+#hubGroupTitle{font-size:1.1rem;letter-spacing:-.015em}
+.hub-cards{gap:12px}
+.hub-card{position:relative;min-height:106px;padding:15px 16px;border:1px solid color-mix(in srgb,var(--accent) 15%,var(--border));border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent-solid) 21%,var(--surface)) 0%,color-mix(in srgb,var(--surface) 86%,var(--bg)) 78%);box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 32px rgba(4,3,15,.28);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hub-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 42%,var(--border));box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 40px rgba(35,18,82,.32)}
+.hub-card:focus-visible,.app-bottom-nav button:focus-visible,.app-bottom-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-card-icon{width:56px;height:56px;border:1px solid rgba(231,223,255,.11);border-radius:19px;background:radial-gradient(circle at 28% 20%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 55%),linear-gradient(145deg,color-mix(in srgb,var(--accent-solid) 28%,var(--surface-2)),var(--surface-2));font-size:1.75rem;box-shadow:inset 0 1px rgba(255,255,255,.11),0 8px 20px rgba(5,3,18,.18)}
+.hub-card:nth-child(4n+2) .hub-card-icon{background:radial-gradient(circle at 28% 20%,rgba(69,211,255,.33),transparent 55%),linear-gradient(145deg,color-mix(in srgb,#3289c7 24%,var(--surface-2)),var(--surface-2))}
+.hub-card:nth-child(4n+3) .hub-card-icon{background:radial-gradient(circle at 28% 20%,rgba(255,121,169,.3),transparent 55%),linear-gradient(145deg,color-mix(in srgb,#c7479f 22%,var(--surface-2)),var(--surface-2))}
+.hub-card:nth-child(4n) .hub-card-icon{background:radial-gradient(circle at 28% 20%,rgba(255,197,99,.32),transparent 55%),linear-gradient(145deg,color-mix(in srgb,#cf8436 20%,var(--surface-2)),var(--surface-2))}
+.hub-card-copy strong{font-size:1.04rem;letter-spacing:-.012em;color:var(--text)}
+.hub-card-copy small{margin-top:3px;color:var(--text-muted);font-size:.86rem;line-height:1.45}
+.hub-chevron{color:var(--accent);filter:drop-shadow(0 0 7px rgba(157,122,255,.28))}
+#appBottomNav{border-top:1px solid rgba(200,179,255,.15);background:linear-gradient(180deg,rgba(28,22,56,.84),rgba(12,10,27,.97));box-shadow:0 -12px 34px rgba(4,3,17,.24);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+#appBottomNav button{position:relative;border-radius:16px;color:var(--text-muted);transition:color .16s ease,background .16s ease}
+#appBottomNav button[aria-current="page"]{color:var(--text);background:linear-gradient(180deg,rgba(133,96,255,.2),rgba(99,72,182,.08));box-shadow:inset 0 0 22px rgba(140,102,255,.08)}
+#appBottomNav button[aria-current="page"]:before{content:"";position:absolute;left:22%;right:22%;top:-8px;height:3px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,#48d8ff,#a77bff,#ee8bff);box-shadow:0 0 15px rgba(147,112,255,.75)}
+#appBottomNav button[aria-current="page"] svg{color:#d6c0ff;filter:drop-shadow(0 0 7px rgba(162,126,255,.68))}
+:root[data-theme="light"] #appBottomNav{background:linear-gradient(180deg,rgba(252,250,255,.96),rgba(239,233,250,.98));box-shadow:0 -12px 30px rgba(55,37,95,.12);border-top-color:rgba(93,69,151,.15)}
+:root[data-theme="light"] #appBottomNav button{color:#6c6680}
+:root[data-theme="light"] #appBottomNav button[aria-current="page"]{color:#261a42}
+:root[data-theme="light"] #appBottomNav button[aria-current="page"] svg{color:#724ed1;filter:drop-shadow(0 0 7px rgba(117,78,210,.38))}
+#appBottomNav a{border-radius:16px;transition:color .16s ease,background .16s ease}
+#appBottomNav a:hover{color:var(--text);background:rgba(145,112,230,.1)}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+button{ -webkit-tap-highlight-color:transparent }
+@media(prefers-reduced-motion:reduce){.hub-card,.install-actions a,.install-actions button,#appBottomNav button{transition:none}}
+</style>
+</head><body>
 <header class="topbar"><div class="brand"><img class="logo" src="./icons/english-mark.png" alt="" aria-hidden="true"><div><h1>English Study Hub</h1><div class="sub">Words · Grammar · Quizzes · SSC Vocab</div></div></div><button id="themeBtn" class="ibtn" aria-label="Toggle theme" title="Toggle theme">☀</button></header>
 <div class="install-actions" aria-label="Install this app"><button type="button" id="installAppBtn">Install app</button><span class="install-help">If no prompt appears, use your browser menu → Add to Home screen.</span></div>
 <nav id="nav"></nav>
