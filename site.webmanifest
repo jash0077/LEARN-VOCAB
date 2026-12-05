@@ -6,8 +6,8 @@
   "start_url": "./EnglishStudySheets.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1221",
-  "theme_color": "#0f1221",
+  "background_color": "#0b0917",
+  "theme_color": "#171331",
   "icons": [
     {
       "src": "./icons/icon-192.png",
