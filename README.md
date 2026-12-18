@@ -1,6 +1,6 @@
-# SSC Vocab Pro
+# English Study Hub
 
-A responsive, browser-only SSC English study app based on the supplied standalone HTML. It includes a 100-word vocabulary library, quizzes, 3D flashcards, progress tracking, and a 12-tense grammar lab.
+A responsive, browser-based English learning hub with vocabulary, grammar, quizzes, flashcards, pronunciation and shadowing practice, study progress, and a 12-tense grammar lab. The Today page brings the study sections together with a daily word and quick progress indicators.
 
 ## Run locally
 

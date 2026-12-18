@@ -1,8 +1,8 @@
 {
   "id": "./EnglishStudySheets.html",
-  "name": "English Study Sheets",
-  "short_name": "Study Sheets",
-  "description": "English vocabulary, grammar, and interactive quizzes.",
+  "name": "English Study Hub",
+  "short_name": "English Study Hub",
+  "description": "Build your English every day with vocabulary, grammar, quizzes, pronunciation practice, and progress tracking.",
   "start_url": "./EnglishStudySheets.html",
   "scope": "./",
   "display": "standalone",
