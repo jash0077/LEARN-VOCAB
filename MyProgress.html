@@ -42,6 +42,46 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse at 14% 
 .ib{border-color:var(--bd);box-shadow:0 6px 20px rgba(5,3,17,.18)}
 @media(prefers-reduced-motion:reduce){.bottom-nav a{transition:none}}
 </style>
+<style id="study-hub-editorial-refresh">
+:root,:root[data-theme="dark"]{--bg:#10121d;--bg2:#151725;--card:#191c2b;--card2:#1e2132;--bd:#2b2e43;--tx:#e8eaf5;--mu:#9195ad;--ac:#a9a2ff;--a2:#8177f6;--ok:#78dbc2;--gold:#f3ca78;--no:#f18b9b;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f7f6fb;--bg2:#f1f0f7;--card:#fff;--card2:#f2f1f8;--bd:#e1e0eb;--tx:#242335;--mu:#6d6b80;--ac:#6659c5;--a2:#7165d8;--ok:#087f70;--gold:#a56c00;--no:#bd526b;color-scheme:light}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 76% -14%,color-mix(in srgb,var(--a2) 13%,transparent),transparent 44%),radial-gradient(ellipse at 7% 10%,rgba(120,219,194,.045),transparent 34%),linear-gradient(180deg,var(--bg2),var(--bg) 76%);background-attachment:scroll;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{width:min(100%,840px);padding:0 clamp(13px,2vw,18px) 24px}
+.top{padding:18px 0 16px}
+.brand img{border-color:var(--bd);border-radius:14px;box-shadow:none}
+.eyebrow{letter-spacing:.12em}
+.theme{background:var(--card);border-color:var(--bd);box-shadow:none}
+.tabs{padding-bottom:12px}
+.tabs button{border-color:var(--bd);background:var(--card);color:var(--mu);transition:background .16s ease,border-color .16s ease,color .16s ease}
+.tabs button:hover{border-color:var(--ac);color:var(--tx)}
+.tabs button.on{background:var(--a2);border-color:transparent;color:#fff}
+.hero{border-color:var(--bd);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--a2) 19%,var(--card)),var(--card) 82%);box-shadow:0 12px 30px rgba(4,5,13,.11);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero:after{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.hero-stat{background:color-mix(in srgb,var(--card2) 82%,var(--bg));border-color:var(--bd)}
+.hero-stat span{color:var(--mu)}
+.card{border-color:var(--bd);border-radius:18px;background:var(--card);box-shadow:0 8px 22px rgba(4,5,13,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card-head{gap:8px}
+.metric,.badge{border-color:var(--bd);border-radius:15px;background:var(--card)}
+.metric b{font-variant-numeric:tabular-nums}
+.ring b{background:var(--card)}
+.empty{background:color-mix(in srgb,var(--card2) 45%,transparent)}
+.field,.goal-edit input,textarea{border-color:var(--bd);border-radius:11px;background:var(--card2);color:var(--tx)}
+.btn{border-color:var(--bd);border-radius:12px;background:var(--card2);transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.btn:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+.btn.primary{background:var(--a2);border-color:transparent;color:#fff}
+.goal-actions{gap:10px}
+.bottom-nav{width:min(100%,760px);border-top-color:var(--bd);background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 -8px 24px rgba(10,10,20,.10)}
+.bottom-nav a{transition:color .16s ease,background .16s ease}
+.bottom-nav a.active{color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:none}
+.bottom-nav a.active:before{content:none}
+.bottom-nav a.active svg{color:var(--ac);filter:none}
+.toast{background:var(--card2);color:var(--tx);border-color:var(--bd);box-shadow:0 10px 28px rgba(4,5,13,.16)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+::selection{background:var(--a2);color:#fff}
+@media(max-width:480px){.card{padding:14px}.goal-actions{flex-direction:column;align-items:stretch}.goal-actions>.btn,.goal-actions>button{width:100%}.card-head{align-items:flex-start;flex-wrap:wrap}.row{flex-wrap:wrap}.row>*{flex:1 1 100%}.daily{grid-template-columns:76px minmax(0,1fr);gap:11px}.ring{width:76px;height:76px}.ring b{width:58px;height:58px}}
+@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:16px}.hero-stat{padding:9px 7px}.hero-stat b{font-size:1rem}.bottom-nav a{font-size:.62rem}.metric{padding:11px}.card-head h3{font-size:.97rem}}
+@media(prefers-reduced-motion:reduce){.tabs button,.btn,.bottom-nav a{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">

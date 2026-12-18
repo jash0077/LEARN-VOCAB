@@ -1,4 +1,4 @@
-const CACHE_NAME = "english-study-sheets-v24";
+const CACHE_NAME = "english-study-sheets-v25";
 const APP_FILES = [
   "./",
   "./index.html",
